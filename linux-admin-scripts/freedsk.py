@@ -2,11 +2,15 @@
 
 import subprocess 
 
-result = subprocess.run(["df", "-h"], capture_output=True, text=True)
+try:
+    result = subprocess.run(
+        ["df", "-h"], 
+        capture_output=True, 
+        text=True
+    )
+    print(result.stdout)
+except subprocess.CalledProcessError as e:
+    print(f"An error occurred while executing the command: {e}")
 
-print(result.stdout)
-
-# it is a simple script that runs the "df -h" command to display disk space usage in a human-readable format. The output is captured and printed to the console.
-# the role of the subprocess module is to allow the script to run shell commands and capture their output. 
-# The "capture_output=True" argument tells the subprocess to capture the standard output and standard error streams, 
-# while "text=True" ensures that the output is returned as a string rather than bytes.
+# explanation: The script uses the subprocess.run() function to execute the "df -h" command, which displays disk space usage in a human-readable format. 
+# The output of the command is captured and printed to the console. If an error occurs while executing the command, it is caught and an error message is printed.
